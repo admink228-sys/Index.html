@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitLife Fitness</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f4f4;
+    text-align:center;
+}
+
+header{
+    background:#222;
+    color:white;
+    padding:40px;
+}
+
+section{
+    margin:20px;
+    padding:20px;
+    background:white;
+    border-radius:10px;
+}
+
+input, select{
+    padding:10px;
+    margin:8px;
+    width:220px;
+}
+
+button{
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+.workout-card{
+    margin:20px auto;
+    max-width:600px;
+}
+
+.workout-card img{
+    width:100%;
+    border-radius:10px;
+}
+
+#result{
+    font-size:20px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>💪 FitLife Fitness</h1>
+    <p>Your Personal Fitness Guide</p>
+</header>
+
+<section>
+    <h2>Fitness Information</h2>
+
+    <input type="number" id="age" placeholder="Age"><br>
+
+    <select id="gender">
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+    </select><br>
+
+    <input type="number" id="height" placeholder="Height (cm)"><br>
+
+    <input type="number" id="weight" placeholder="Weight (kg)"><br>
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <p id="result"></p>
+    <p id="plan"></p>
+</section>
+
+<section>
+    <h2>Workout Suggestions</h2>
+
+    <div class="workout-card">
+        <h3>Chest</h3>
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800" alt="Chest Workout">
+        <p>Push-Ups • Bench Press • Chest Flyes</p>
+    </div>
+
+    <div class="workout-card">
+        <h3>Arms</h3>
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800" alt="Arms Workout">
+        <p>Bicep Curls • Hammer Curls • Tricep Dips</p>
+    </div>
+
+    <div class="workout-card">
+        <h3>Legs</h3>
+        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800" alt="Leg Workout">
+        <p>Squats • Lunges • Calf Raises</p>
+    </div>
+
+    <div class="workout-card">
+        <h3>Abs & Core</h3>
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800" alt="Abs Workout">
+        <p>Planks • Crunches • Leg Raises</p>
+    </div>
+</section>
+
+<script>
+function calculateBMI(){
+
+    let height =
+    document.getElementById("height").value / 100;
+
+    let weight =
+    document.getElementById("weight").value;
+
+    if(!height || !weight){
+        document.getElementById("result").innerHTML =
+        "Please enter height and weight.";
+        return;
+    }
+
+    let bmi =
+    (weight / (height * height)).toFixed(1);
+
+    document.getElementById("result").innerHTML =
+    "Your BMI: " + bmi;
+
+    let plan = "";
+
+    if(bmi < 18.5){
+        plan = "Workout Plan: Focus on strength training and healthy weight gain.";
+    }
+    else if(bmi < 25){
+        plan = "Workout Plan: Maintain fitness with balanced cardio and strength training.";
+    }
+    else{
+        plan = "Workout Plan: Focus on cardio, full-body workouts and healthy nutrition.";
+    }
+
+    document.getElementById("plan").innerHTML = plan;
+}
+</script>
+
+</body>
+</html>
